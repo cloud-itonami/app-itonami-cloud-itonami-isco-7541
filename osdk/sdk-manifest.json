@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-754-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco7541",
+  "ontologySha256": "3093a7dbf2931473ed4a82b4ce55abcbb61976306be05d51e646d4fc8c75cd1d",
+  "ontologyMetadataSha256": "8bcb31ab1acec85438953d6d672084ea80afeb27d6bbdba3a7bc4f265f3c4da1",
+  "sdkTreeSha256": "9b9411b98473e01c480af747ee3901acfe5da75a00a83a9fae4a41f5ff24ad36",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "c586a1547a1cca4a39376c7ce0749b06a1da18a55a94cd9a3f11be89e1d27fd1"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "bf51393238955f6483dae76c746e954f8a2a23893359aaac7c33f156b49dfecb"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "785a2ef4795ac32c8ecd982512e3b1297eb73511c7586218f6fc50e166e17a82"
+    },
+    {
+      "path": "sdk/ontology/actions/appendCoordinationLog.ts",
+      "sha256": "9321a358482d97baf7a431dcf5ce0a7c08edc42c72091a7b42783aa103821bdb"
+    },
+    {
+      "path": "sdk/ontology/actions/assignCrewToOperation.ts",
+      "sha256": "5be256c88d3a331efaca89c2b3817e2120f4d5f05238138976624ad744d2ec99"
+    },
+    {
+      "path": "sdk/ontology/actions/coordinateGasSupplyOrder.ts",
+      "sha256": "1f29cbf9bb1aecc77383230ca5d2901deffbdf550af8eb14329ec60fcc113a34"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSafetyConcern.ts",
+      "sha256": "8211e5c9d635ace561f6a35ec1d94ec92e9ba24a01947cfc55950b5c126977c2"
+    },
+    {
+      "path": "sdk/ontology/actions/recordEquipmentInspection.ts",
+      "sha256": "299733d7509b1f39cf2f5aaab25593f4192eccfccadacb8ba4b9beefde317087"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleDiveOperation.ts",
+      "sha256": "409acba614c41d5bb0ce656e12294f9dd31d8c5a0de08e7be6f6b8ac478b01fc"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "8e1060e477bbfac66586c9539aca2d94c54a08be48f1a397dd702e0d5b91d847"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "bebd2560616cc4284449e6d3f961d08663cd75fd47ea87bda2d4a2c09b7b74ef"
+    },
+    {
+      "path": "sdk/ontology/objects/CoordinationLogEntry.ts",
+      "sha256": "e26b0e9e5f0d366d08ad551f6fcf12f1b9853a7d1cb7d55bced7f1a034082a6a"
+    },
+    {
+      "path": "sdk/ontology/objects/DiveCrewMember.ts",
+      "sha256": "4677160b554d5f975a8d40ee6002a7128ece2e33b411f6c1bf84bb6da1a657a2"
+    },
+    {
+      "path": "sdk/ontology/objects/DiveEquipmentItem.ts",
+      "sha256": "790b7e454037634ad18414abb4fea00f02d41d92fd135bff5799af70a821133d"
+    },
+    {
+      "path": "sdk/ontology/objects/DiveOperation.ts",
+      "sha256": "532f48be44c719389ce6eece965d13eff4086bf32d10314bfbd323b43e74332e"
+    },
+    {
+      "path": "sdk/ontology/objects/GasSupplyOrder.ts",
+      "sha256": "f11309e92b74f2b93d03d16f1026935a1175e6232a4ae16101c630eab6e859f8"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyConcern.ts",
+      "sha256": "bdcc7fad78196d1c680033b5a2c5820fa39ad3e5c0c7cf80bb6b68c4fd3bebb9"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
