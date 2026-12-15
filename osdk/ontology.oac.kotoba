@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7541
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.diveoperationcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7541")
+  (:iri-base "https://itonami.cloud/ns/dive-operation-coordination#")
+
+  (class :dive-operation-coordination/DiveOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:dive-operation-coordination/DomainGovernedArtifact])
+    (:primary-key :dive-operation-coordination/operationId)
+    (:required [:dive-operation-coordination/operationId :dive-operation-coordination/scheduledStartTime :dive-operation-coordination/scheduledEndTime :dive-operation-coordination/targetDepthMeters :dive-operation-coordination/operationStatus :dive-operation-coordination/logisticsLocked])
+    (:invariant "The governor must reject any action that attempts to advance a DiveOperation past 'confirmed' status without an explicit human governor appr")
+    (:meaning "Governor-gated actor that enforces scheduling and logistics coordination boundaries. Never performs diving work, never makes dive-authorizat"))
+
+  (class :dive-operation-coordination/DiveCrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:dive-operation-coordination/DomainGovernedArtifact])
+    (:primary-key :dive-operation-coordination/crewMemberId)
+    (:required [:dive-operation-coordination/crewMemberId :dive-operation-coordination/memberName :dive-operation-coordination/certificationExpiry :dive-operation-coordination/qualificationLevel :dive-operation-coordination/currentlyAssigned :dive-operation-coordination/operationId])
+    (:invariant "No DiveCrewMember whose certificationExpiry is in the past may be linked to a DiveOperation with operationStatus of 'confirmed' or 'in-progr")
+    (:meaning "Validates that a DiveCrewMember's certification has not expired before allowing assignment to a DiveOperation. Operates as a pre-condition c"))
+
+  (class :dive-operation-coordination/SafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:dive-operation-coordination/DomainGovernedArtifact])
+    (:primary-key :dive-operation-coordination/concernId)
+    (:required [:dive-operation-coordination/concernId :dive-operation-coordination/concernType :dive-operation-coordination/severityLevel :dive-operation-coordination/flaggedAt :dive-operation-coordination/resolvedByHuman :dive-operation-coordination/operationId])
+    (:invariant "Every SafetyConcern with severityLevel >= 4 must have a corresponding CoordinationLogEntry with actionType 'safety-escalation' logged within")
+    (:meaning "Monitors SafetyConcern records and ensures that concerns with severityLevel >= 4 trigger human operator notification within the coordination"))
+
+  (class :dive-operation-coordination/GasSupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:dive-operation-coordination/DomainGovernedArtifact])
+    (:primary-key :dive-operation-coordination/orderId)
+    (:required [:dive-operation-coordination/orderId :dive-operation-coordination/gasMixNitrogenPercent :dive-operation-coordination/gasMixOxygenPercent :dive-operation-coordination/totalVolumeLiters :dive-operation-coordination/deliveryDeadline :dive-operation-coordination/orderStatus :dive-operation-coordination/operationId])
+    (:invariant "A GasSupplyOrder linked to a DiveOperation with targetDepthMeters > 30 must have gasMixOxygenPercent >= 21 and <= 40 unless an explicit tech")
+    (:meaning "Validates that the gas-mix specifications on a GasSupplyOrder are appropriate for the targetDepthMeters of the associated DiveOperation."))
+
+  (class :dive-operation-coordination/DiveEquipmentItem
+    (:extends [:kotoba/Resource])
+    (:implements [:dive-operation-coordination/DomainGovernedArtifact])
+    (:primary-key :dive-operation-coordination/equipmentId)
+    (:required [:dive-operation-coordination/equipmentId :dive-operation-coordination/equipmentType :dive-operation-coordination/lastInspectionDate :dive-operation-coordination/serviceIntervalDays :dive-operation-coordination/operationalReady :dive-operation-coordination/operationId])
+    (:invariant "No ActionType may modify the loggedAt, actorIdentity, or governorApprovalRef fields of an existing CoordinationLogEntry. Updates to these fi")
+    (:meaning "Ensures that CoordinationLogEntry records are append-only and cannot be modified or deleted after creation."))
+
+  (class :dive-operation-coordination/CoordinationLogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:dive-operation-coordination/DomainGovernedArtifact])
+    (:primary-key :dive-operation-coordination/logEntryId)
+    (:required [:dive-operation-coordination/logEntryId :dive-operation-coordination/actionType :dive-operation-coordination/actorIdentity :dive-operation-coordination/loggedAt :dive-operation-coordination/governorApprovalRef :dive-operation-coordination/operationId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit-ledger entry recording a coordination action taken by the governor-gated actor. Every state transition, scheduling decision, and flagging event is logged here fo"))
+
+  (relation :dive-operation-coordination/assignedCrewMembers
+    (:from :dive-operation-coordination/DiveOperation)
+    (:to :dive-operation-coordination/DiveCrewMember)
+    (:foreign-key :dive-operation-coordination/operationId))
+
+  (relation :dive-operation-coordination/relatedSafetyConcerns
+    (:from :dive-operation-coordination/DiveOperation)
+    (:to :dive-operation-coordination/SafetyConcern)
+    (:foreign-key :dive-operation-coordination/operationId))
+
+  (relation :dive-operation-coordination/requiredGasOrders
+    (:from :dive-operation-coordination/DiveOperation)
+    (:to :dive-operation-coordination/GasSupplyOrder)
+    (:foreign-key :dive-operation-coordination/operationId))
+
+  (relation :dive-operation-coordination/deployedEquipment
+    (:from :dive-operation-coordination/DiveOperation)
+    (:to :dive-operation-coordination/DiveEquipmentItem)
+    (:foreign-key :dive-operation-coordination/operationId))
+
+  (relation :dive-operation-coordination/auditTrailEntries
+    (:from :dive-operation-coordination/DiveOperation)
+    (:to :dive-operation-coordination/CoordinationLogEntry)
+    (:foreign-key :dive-operation-coordination/operationId))
+
+  (action :dive-operation-coordination/schedule-dive-operation
+    (:target :dive-operation-coordination/DiveOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a dive operation schedule with timing, depth, and logistics-lock state. Requires governor approval before the operation status advances beyond 'planned'."))
+
+  (action :dive-operation-coordination/assign-crew-to-operation
+    (:target :dive-operation-coordination/DiveCrewMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Links a dive crew member to a dive operation for scheduling purposes. Validates certification expiry before assignment. Does not authorize the member to dive."))
+
+  (action :dive-operation-coordination/flag-safety-concern
+    (:target :dive-operation-coordination/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a new safety concern against a dive operation or crew member. Automatically escalates severity level 4+ concerns to human operator notification."))
+
+  (action :dive-operation-coordination/coordinate-gas-supply-order
+    (:target :dive-operation-coordination/GasSupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a gas supply order linked to a dive operation. Validates gas-mix specifications against the operation's target depth and crew count."))
+
+  (action :dive-operation-coordination/record-equipment-inspection
+    (:target :dive-operation-coordination/DiveEquipmentItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the last inspection date and operational-ready status for a dive equipment item. Flags items past their service interval for human review."))
+
+  (action :dive-operation-coordination/append-coordination-log
+    (:target :dive-operation-coordination/CoordinationLogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit-ledger entry recording a coordination action. Every state transition in the ontology produces a log entry with governor approval reference."))
+
+)
