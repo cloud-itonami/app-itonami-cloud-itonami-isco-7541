@@ -1,11 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DiveCrewMember } from './DiveCrewMember.js';
-import type { SafetyConcern } from './SafetyConcern.js';
-import type { GasSupplyOrder } from './GasSupplyOrder.js';
-import type { DiveEquipmentItem } from './DiveEquipmentItem.js';
-import type { CoordinationLogEntry } from './CoordinationLogEntry.js';
+import type { Isco7541SchemeEntry } from './Isco7541SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,30 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DiveOperation {
+export namespace Isco7541Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'logisticsLocked'
-    | 'operationId'
-    | 'operationStatus'
-    | 'scheduledEndTime'
-    | 'scheduledStartTime'
-    | 'targetDepthMeters'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly crewMembers: DiveCrewMember.ObjectSet;
-    readonly equipmentItems: DiveEquipmentItem.ObjectSet;
-    readonly gasOrders: GasSupplyOrder.ObjectSet;
-    readonly logEntries: CoordinationLogEntry.ObjectSet;
-    readonly safetyConcerns: SafetyConcern.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7541SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,39 +70,39 @@ export namespace DiveOperation {
     /**
      *   property status: active
      *
-     *   display name: 'LogisticsLocked'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly logisticsLocked: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'ReceiptId'
      */
-    readonly operationId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OperationStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operationStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEndTime'
+     *   display name: 'RootCid'
      */
-    readonly scheduledEndTime: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStartTime'
+     *   display name: 'SchemeEntryId'
      */
-    readonly scheduledStartTime: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetDepthMeters'
+     *   display name: 'StorageBackend'
      */
-    readonly targetDepthMeters: $PropType['double'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,38 +115,44 @@ export namespace DiveOperation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DiveOperation, DiveOperation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7541Receipt, Isco7541Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DiveOperation.Props = keyof DiveOperation.Props,
-  > = $Osdk.Instance<DiveOperation, OPTIONS, K>;
+    K extends keyof Isco7541Receipt.Props = keyof Isco7541Receipt.Props,
+  > = $Osdk.Instance<Isco7541Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DiveOperation.Props = keyof DiveOperation.Props,
+    K extends keyof Isco7541Receipt.Props = keyof Isco7541Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DiveOperation extends $ObjectTypeDefinition {
+export interface Isco7541Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DiveOperation';
-  primaryKeyApiName: 'operationId';
+  apiName: 'Isco7541Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DiveOperation.ObjectSet;
-    props: DiveOperation.Props;
-    linksType: DiveOperation.Links;
-    strictProps: DiveOperation.StrictProps;
-    requiredProps: 'operationId';
-    apiName: 'DiveOperation';
-    description: 'A scheduled underwater dive operation managed by the coordination actor. Records the operational plan, timing, and logistics state. The actor coordinates scheduling and logistics o';
-    displayName: 'Dive Operation';
+    objectSet: Isco7541Receipt.ObjectSet;
+    props: Isco7541Receipt.Props;
+    linksType: Isco7541Receipt.Links;
+    strictProps: Isco7541Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7541Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7541.';
+    displayName: 'ISCO-7541 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -154,22 +160,24 @@ export interface DiveOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      crewMembers: $ObjectMetadata.Link<DiveCrewMember, true>;
-      equipmentItems: $ObjectMetadata.Link<DiveEquipmentItem, true>;
-      gasOrders: $ObjectMetadata.Link<GasSupplyOrder, true>;
-      logEntries: $ObjectMetadata.Link<CoordinationLogEntry, true>;
-      safetyConcerns: $ObjectMetadata.Link<SafetyConcern, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco7541SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operationId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,39 +205,39 @@ export interface DiveOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LogisticsLocked'
+       *   display name: 'OntologyVerificationState'
        */
-      logisticsLocked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'ReceiptId'
        */
-      operationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      operationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEndTime'
+       *   display name: 'RootCid'
        */
-      scheduledEndTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStartTime'
+       *   display name: 'SchemeEntryId'
        */
-      scheduledStartTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetDepthMeters'
+       *   display name: 'StorageBackend'
        */
-      targetDepthMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -242,22 +250,28 @@ export interface DiveOperation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.DiveOperation';
+    rid: 'ri.Isco7541Receipt';
     status: 'ACTIVE';
-    titleProperty: 'operationId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DiveOperation = {
+export const Isco7541Receipt = {
   type: 'object',
-  apiName: 'DiveOperation',
+  apiName: 'Isco7541Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operationId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DiveOperation',
+    rid: 'ri.Isco7541Receipt',
   },
-} satisfies DiveOperation & { internalDoNotUseMetadata: { rid: string } } as DiveOperation;
+} satisfies Isco7541Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7541Receipt;

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DiveOperation } from './DiveOperation.js';
+import type { Isco7541ConceptNode } from './Isco7541ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CoordinationLogEntry {
+export namespace Isco7541CrosswalkEdge {
   export type PropertyKeys =
-    | 'actionType'
-    | 'actorIdentity'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApprovalRef'
-    | 'logEntryId'
-    | 'loggedAt'
-    | 'operationId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditedOperation: $SingleLinkAccessor<DiveOperation>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7541ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActionType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actionType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActorIdentity'
+     *   display name: 'ConceptNodeId'
      */
-    readonly actorIdentity: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace CoordinationLogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApprovalRef'
+     *   display name: 'MappingRelation'
      */
-    readonly governorApprovalRef: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LogEntryId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly logEntryId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoggedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly loggedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly operationId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace CoordinationLogEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CoordinationLogEntry, CoordinationLogEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7541CrosswalkEdge, Isco7541CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CoordinationLogEntry.Props = keyof CoordinationLogEntry.Props,
-  > = $Osdk.Instance<CoordinationLogEntry, OPTIONS, K>;
+    K extends keyof Isco7541CrosswalkEdge.Props = keyof Isco7541CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7541CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CoordinationLogEntry.Props = keyof CoordinationLogEntry.Props,
+    K extends keyof Isco7541CrosswalkEdge.Props = keyof Isco7541CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CoordinationLogEntry extends $ObjectTypeDefinition {
+export interface Isco7541CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CoordinationLogEntry';
-  primaryKeyApiName: 'logEntryId';
+  apiName: 'Isco7541CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CoordinationLogEntry.ObjectSet;
-    props: CoordinationLogEntry.Props;
-    linksType: CoordinationLogEntry.Links;
-    strictProps: CoordinationLogEntry.StrictProps;
-    requiredProps: 'logEntryId';
-    apiName: 'CoordinationLogEntry';
-    description: 'An immutable audit-ledger entry recording a coordination action taken by the governor-gated actor. Every state transition, scheduling decision, and flagging event is logged here fo';
-    displayName: 'Coordination Log Entry';
+    objectSet: Isco7541CrosswalkEdge.ObjectSet;
+    props: Isco7541CrosswalkEdge.Props;
+    linksType: Isco7541CrosswalkEdge.Links;
+    strictProps: Isco7541CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7541CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7541 concepts to external registries.';
+    displayName: 'ISCO-7541 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +160,42 @@ export interface CoordinationLogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditedOperation: $ObjectMetadata.Link<DiveOperation, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco7541ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'logEntryId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActionType'
+       *   display name: 'CanonicalTargetId'
        */
-      actionType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActorIdentity'
+       *   display name: 'ConceptNodeId'
        */
-      actorIdentity: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface CoordinationLogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApprovalRef'
+       *   display name: 'MappingRelation'
        */
-      governorApprovalRef: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LogEntryId'
+       *   display name: 'OntologyVerificationState'
        */
-      logEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoggedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      loggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'TargetConceptCode'
        */
-      operationId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface CoordinationLogEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CoordinationLogEntry';
+    rid: 'ri.Isco7541CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'logEntryId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CoordinationLogEntry = {
+export const Isco7541CrosswalkEdge = {
   type: 'object',
-  apiName: 'CoordinationLogEntry',
+  apiName: 'Isco7541CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'logEntryId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CoordinationLogEntry',
+    rid: 'ri.Isco7541CrosswalkEdge',
   },
-} satisfies CoordinationLogEntry & { internalDoNotUseMetadata: { rid: string } } as CoordinationLogEntry;
+} satisfies Isco7541CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7541CrosswalkEdge;
